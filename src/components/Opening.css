@@ -1,0 +1,124 @@
+.opening {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding-bottom: clamp(9.5rem, 16vh, 11rem);
+  overflow: hidden;
+}
+
+@media (min-width: 560px) {
+  .opening {
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+}
+
+.opening__leader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.opening__code {
+  font-family: var(--font-typewriter);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--text-on-ink-faint);
+}
+
+.opening__reg-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--brass-on-ink);
+  flex-shrink: 0;
+}
+
+/* Asymmetric editorial placement — weighted left and lower-middle */
+.opening__stage {
+  margin-block: auto;
+  padding-top: clamp(3rem, 12vh, 7rem);
+  padding-bottom: clamp(2rem, 8vh, 4rem);
+  position: relative;
+}
+
+.opening__frame-block {
+  position: relative;
+  padding-left: clamp(1rem, 3.5vw, 2.5rem);
+  border-left: 1px solid rgba(199, 164, 107, 0.28);
+  max-width: 44rem;
+}
+
+.opening__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--text-on-ink);
+}
+
+/* Subtle burnt-sienna hand-drawn rule under her name */
+.opening__rust-rule {
+  display: block;
+  width: clamp(3.5rem, 12vw, 6.5rem);
+  height: 2px;
+  margin-top: clamp(1rem, 2.5vw, 1.5rem);
+  background-color: var(--rust);
+  opacity: 0.85;
+  transform: rotate(-0.8deg);
+  transform-origin: left center;
+}
+
+.opening__subtitle {
+  margin-top: clamp(1.1rem, 2.8vw, 1.75rem);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--text-on-ink-muted);
+  max-width: 34ch;
+}
+
+/* Quiet scroll cue — offset left, no bouncy icons */
+.opening__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-left: clamp(1rem, 3.5vw, 2.5rem);
+  color: var(--text-on-ink-faint);
+  text-decoration: none;
+  width: fit-content;
+}
+
+.opening__cue-line {
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    rgba(199, 164, 107, 0.1),
+    var(--brass-on-ink)
+  );
+  transform-origin: top center;
+}
+
+.opening__cue-text {
+  font-family: var(--font-typewriter);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-on-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .opening__stage {
+    padding-left: 6%;
+  }
+
+  .opening__cue {
+    margin-left: 6%;
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19231F" />
+      <stop offset="50%" stop-color="#28352E" />
+      <stop offset="100%" stop-color="#1C221E" />
+    </linearGradient>
+    <radialGradient id="leak3" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#E9DFCB" stop-opacity="0.12" />
+      <stop offset="60%" stop-color="#A4502F" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#19231F" stop-opacity="0" />
+    </radialGradient>
+    <filter id="grain3">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.11" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="700" height="700" fill="url(#bg3)" />
+  <rect width="700" height="700" fill="url(#leak3)" />
+  <rect width="700" height="700" filter="url(#grain3)" />
+  <rect x="28" y="28" width="644" height="644" fill="none" stroke="#E9DFCB" stroke-opacity="0.14" stroke-width="1" />
+  <circle cx="350" cy="330" r="54" fill="none" stroke="#B08D57" stroke-opacity="0.28" stroke-width="1" />
+  <path d="M350 308 v44 M328 330 h44" stroke="#E9DFCB" stroke-opacity="0.25" stroke-width="1" />
+  <text x="48" y="64" fill="#B08D57" fill-opacity="0.72" font-family="monospace" font-size="13" letter-spacing="2.5">EXP 11  //  1:1 CROP</text>
+  <text x="350" y="432" text-anchor="middle" fill="#E9DFCB" fill-opacity="0.58" font-family="monospace" font-size="14" letter-spacing="2">[ PLACEHOLDER PHOTO 03 ]</text>
+  <text x="350" y="458" text-anchor="middle" fill="#E9DFCB" fill-opacity="0.34" font-family="monospace" font-size="12" letter-spacing="1">replace in src/data/content.js</text>
+</svg>

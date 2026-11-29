@@ -1,0 +1,278 @@
+.frames-section {
+  padding-block: var(--space-section);
+  position: relative;
+}
+
+.frames-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  max-width: 36rem;
+}
+
+.frames-section__intro-note {
+  margin-top: 0.35rem;
+  font-family: var(--font-handwriting);
+  font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+  line-height: 1.35;
+  color: var(--text-on-ink-muted);
+  transform: rotate(-1deg);
+  transform-origin: left center;
+}
+
+/* Continuous vertical film-strip spine subtle rule behind the frames */
+.film-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.25rem, 8vw, 6.25rem);
+}
+
+.film-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(199, 164, 107, 0.16) 0 8px,
+    transparent 8px 18px
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Row wrapper handles asymmetric offset and margin notes */
+.frame-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.frame-entry--right {
+  align-items: flex-end;
+}
+
+.frame-entry--center {
+  align-items: center;
+}
+
+/* Individual 35mm film frame housing */
+.film-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-ink-deep);
+  border: 1px solid rgba(233, 223, 203, 0.08);
+  padding: 1.15rem 1.85rem 1.25rem;
+  box-shadow: var(--shadow-print);
+}
+
+.film-frame--landscape {
+  max-width: 540px;
+}
+
+.film-frame--portrait {
+  max-width: 390px;
+}
+
+.film-frame--square {
+  max-width: 430px;
+}
+
+/* Authentic 35mm sprocket perforation rails on left & right rebate edges */
+.film-frame::before,
+.film-frame::after {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 9px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--bg-ink) 0 11px,
+    transparent 11px 21px
+  );
+  border-radius: 2px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.film-frame::before {
+  left: 9px;
+}
+
+.film-frame::after {
+  right: 9px;
+}
+
+/* Top film rebate edge code + exposure number */
+.film-frame__rebate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  padding-inline: 0.15rem;
+}
+
+.film-frame__stock {
+  font-family: var(--font-typewriter);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--text-on-ink-faint);
+}
+
+.film-frame__number-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.45rem;
+}
+
+.film-frame__number {
+  font-family: var(--font-typewriter);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--brass-on-ink);
+  position: relative;
+  z-index: 1;
+}
+
+.film-frame__grease-loop {
+  position: absolute;
+  inset: -6px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 12px);
+  color: var(--rust-on-ink);
+  pointer-events: none;
+}
+
+/* Inner image aperture */
+.film-frame__aperture {
+  position: relative;
+  overflow: hidden;
+  background-color: #101815;
+  border: 1px solid rgba(233, 223, 203, 0.09);
+}
+
+.film-frame__aperture--landscape {
+  aspect-ratio: 3 / 2;
+}
+
+.film-frame__aperture--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.film-frame__aperture--square {
+  aspect-ratio: 1 / 1;
+}
+
+.film-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(0.97) saturate(0.9);
+  transition: filter 0.6s ease;
+}
+
+.film-frame:hover .film-frame__img {
+  filter: contrast(1) saturate(0.95);
+}
+
+/* Date + one-line caption underneath the exposed image */
+.film-frame__meta {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.film-frame__date {
+  font-family: var(--font-typewriter);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--brass-on-ink);
+}
+
+.film-frame__caption {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.48;
+  color: var(--text-on-ink);
+}
+
+/* Handwritten margin note tucked beside selected frames */
+.frame-entry__margin-note {
+  font-family: var(--font-handwriting);
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--text-on-ink-muted);
+  max-width: 24ch;
+  padding-inline: 0.5rem;
+  transform: rotate(-1.5deg);
+}
+
+.frame-entry--right .frame-entry__margin-note {
+  text-align: right;
+  transform: rotate(1.4deg);
+}
+
+/* Desktop asymmetric contact-sheet layout */
+@media (min-width: 768px) {
+  .frames-section__header {
+    margin-left: 6%;
+  }
+
+  .film-strip::before {
+    left: 46%;
+  }
+
+  .frame-entry {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .frame-entry--left {
+    padding-left: 4%;
+  }
+
+  .frame-entry--right {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    padding-right: 5%;
+  }
+
+  .frame-entry--center {
+    padding-left: 18%;
+    margin-top: -1.75rem;
+    justify-content: flex-start;
+  }
+
+  .frame-entry--right {
+    z-index: 2;
+  }
+
+  .frame-entry__margin-note {
+    margin-top: 1.5rem;
+    align-self: flex-end;
+    padding-bottom: 1.5rem;
+  }
+
+  .frame-entry--right .frame-entry__margin-note {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-frame__img {
+    transition: none;
+  }
+}

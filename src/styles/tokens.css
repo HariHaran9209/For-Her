@@ -1,0 +1,60 @@
+/* ============================================================================
+ * DESIGN TOKENS — DARKROOM CONTACT SHEET + LETTERS
+ * Strict palette: deep ink green, aged bone/cream, burnt sienna, muted brass.
+ * No pure white (#fff), no neon, no pastel, no glassmorphism.
+ * ============================================================================ */
+
+:root {
+  /* Surfaces */
+  --bg-ink: #1B2A24;
+  --bg-ink-deep: #131E19;
+  --bg-ink-lifted: #22342C;
+  --paper-bone: #E9DFCB;
+  --paper-warm: #E1D4BB;
+  --paper-card: #EFE7D5;
+
+  /* Ink & Text (all checked for strong WCAG contrast) */
+  --text-on-ink: #E9DFCB;
+  --text-on-ink-muted: #C2B69E;
+  --text-on-ink-faint: #A39B88;
+
+  --text-on-paper: #1D2621;
+  --text-on-paper-muted: #4A5147;
+
+  /* Accents (desaturated, tactile) */
+  --rust: #A4502F;
+  --rust-on-ink: #CA714E;
+  --rust-on-paper: #8F3E20;
+  --brass: #B08D57;
+  --brass-on-ink: #C7A46B;
+  --tape-tint: rgba(217, 201, 169, 0.44);
+  --tape-edge: rgba(182, 164, 130, 0.35);
+
+  /* Rules & Borders */
+  --rule-on-ink: rgba(233, 223, 203, 0.14);
+  --rule-on-paper: rgba(29, 38, 33, 0.14);
+  --index-rule-blue: rgba(54, 82, 74, 0.14);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-typewriter: 'Courier Prime', 'Courier New', monospace;
+  --font-handwriting: 'La Belle Aurore', Georgia, serif;
+
+  /* Strict Type Scale */
+  --text-xs: 0.75rem;       /* 12px — film markings, colophon */
+  --text-sm: 0.875rem;      /* 14px — dates, eyebrows, small captions */
+  --text-base: 1.0625rem;   /* 17px — body text, note cards */
+  --text-lg: 1.375rem;      /* 22px — subtitles, salutation, margin notes */
+  --text-xl: clamp(1.85rem, 4.5vw, 2.75rem);   /* section headings */
+  --text-display: clamp(3.6rem, 15vw, 8.25rem); /* opening name */
+
+  /* Rhythm & Spacing */
+  --space-section: clamp(4.5rem, 11vw, 8.5rem);
+  --measure-letter: 58ch;
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+
+  /* Shadows (warm darkroom shadows, never harsh black drop-shadows) */
+  --shadow-print: 0 18px 40px -18px rgba(10, 16, 13, 0.72), 0 4px 12px -4px rgba(10, 16, 13, 0.48);
+  --shadow-paper: 0 14px 32px -16px rgba(10, 16, 13, 0.65), 0 2px 6px rgba(10, 16, 13, 0.3);
+}
